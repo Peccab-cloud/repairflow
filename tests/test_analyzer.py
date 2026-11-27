@@ -24,3 +24,12 @@ def test_unknown_failure():
     log = "Everything completed normally."
     result = analyze_log(log)
     assert result.category == FailureCategory.UNKNOWN
+def test_confidence_is_between_zero_and_one():
+    log = "FAILED tests/test_math.py::test_add - AssertionError"
+    result = analyze_log(log)
+    assert 0.0 <= result.confidence <= 1.0
+
+
+def test_unknown_log_has_no_confidence():
+    result = analyze_log("Build completed normally.")
+    assert result.confidence == 0.0
