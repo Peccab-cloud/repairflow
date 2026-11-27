@@ -1,0 +1,26 @@
+from repairflow.analyzer import analyze_log
+from repairflow.models import FailureCategory
+
+
+def test_detects_test_failure():
+    log = "FAILED tests/test_math.py::test_add - AssertionError"
+    result = analyze_log(log)
+    assert result.category == FailureCategory.TEST_FAILURE
+
+
+def test_detects_dependency_error():
+    log = "ModuleNotFoundError: No module named requests"
+    result = analyze_log(log)
+    assert result.category == FailureCategory.DEPENDENCY_IMPORT
+
+
+def test_detects_build_error():
+    log = "SyntaxError: invalid syntax"
+    result = analyze_log(log)
+    assert result.category == FailureCategory.LINT_BUILD
+
+
+def test_unknown_failure():
+    log = "Everything completed normally."
+    result = analyze_log(log)
+    assert result.category == FailureCategory.UNKNOWN
