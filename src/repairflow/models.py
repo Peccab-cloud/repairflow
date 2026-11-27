@@ -14,3 +14,8 @@ class Diagnosis(BaseModel):
     summary: str
     evidence: list[str] = Field(default_factory=list)
     confidence: float = 0.0
+class RootCause(BaseModel):
+    hypothesis: str
+    evidence: list[str] = Field(default_factory=list)
+    confidence: float = 0.0
+    explanation: str
