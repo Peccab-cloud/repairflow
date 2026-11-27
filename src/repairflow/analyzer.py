@@ -35,16 +35,23 @@ def analyze_log(log: str) -> Diagnosis:
     for category, patterns in PATTERNS.items():
         matches = []
 
-        for pattern in patterns:
-            for line in log.splitlines():
+        for line in log.splitlines():
+            for pattern in patterns:
                 if re.search(pattern, line, re.IGNORECASE):
                     matches.append(line.strip())
+                    break
 
-        scores[category] = len(matches)
-        evidence[category] = list(dict.fromkeys(matches))
+        unique_matches = list(dict.fromkeys(matches))
+        scores[category] = len(unique_matches)
+        evidence[category] = unique_matches
 
-    best = max(scores, key=scores.get)
-    score = scores[best]
+    ranked = sorted(
+        scores.items(),
+        key=lambda item: item[1],
+        reverse=True,
+    )
+
+    best, score = ranked[0]
 
     if score == 0:
         return Diagnosis(
@@ -54,10 +61,23 @@ def analyze_log(log: str) -> Diagnosis:
         )
 
     total = sum(scores.values())
+    confidence = score / total
+
+    ambiguous = (
+        len(ranked) > 1
+        and ranked[1][1] == score
+    )
+
+    if ambiguous:
+        confidence = 0.0
 
     return Diagnosis(
         category=best,
-        summary=f"Detected a likely {best.value.replace('_', ' ')}.",
+        summary=(
+            "Multiple failure categories have equal evidence."
+            if ambiguous
+            else f"Detected a likely {best.value.replace('_', ' ')}."
+        ),
         evidence=evidence[best][:10],
-        confidence=round(score / total, 2),
+        confidence=round(confidence, 2),
     )

@@ -33,3 +33,9 @@ def test_confidence_is_between_zero_and_one():
 def test_unknown_log_has_no_confidence():
     result = analyze_log("Build completed normally.")
     assert result.confidence == 0.0
+
+def test_ambiguous_failure_has_zero_confidence():
+    log = "AssertionError\nModuleNotFoundError: No module named requests"
+    result = analyze_log(log)
+    assert result.confidence == 0.0
+    assert "equal evidence" in result.summary
