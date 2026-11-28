@@ -19,3 +19,12 @@ class RootCause(BaseModel):
     evidence: list[str] = Field(default_factory=list)
     confidence: float = 0.0
     explanation: str
+
+class PatchProposal(BaseModel):
+    file_path: str
+    original_code: str
+    proposed_code: str
+    diff: str
+    explanation: str
+    confidence: float = 0.0
+
