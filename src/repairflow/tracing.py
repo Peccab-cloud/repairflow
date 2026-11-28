@@ -3,7 +3,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 
-def save_trace(input_file: str, diagnosis: dict) -> Path:
+def save_trace(input_file: str, result: dict) -> Path:
     trace_dir = Path("traces")
     trace_dir.mkdir(exist_ok=True)
 
@@ -14,7 +14,7 @@ def save_trace(input_file: str, diagnosis: dict) -> Path:
         "timestamp": timestamp.isoformat(),
         "input_file": input_file,
         "event": "failure_analysis",
-        "diagnosis": diagnosis,
+        "result": result,
     }
 
     trace_file.write_text(
