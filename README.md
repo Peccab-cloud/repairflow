@@ -1,34 +1,84 @@
 # REPAIRFLOW
 
-An AI-powered CI failure triage and repair agent.
+A Python-based CLI tool for CI failure analysis, root-cause investigation, repair proposals, and test verification.
 
 ## Project Status
 
-Early development — public hackathon project.
+Working hackathon prototype — actively under development.
 
 ## Current Capabilities
 
-- CLI interface
-- CI failure log analysis
-- Initial failure classification
+- Command-line interface (CLI)
+- CI failure log analysis and classification
 - Evidence extraction
-- JSON trace generation
+- Static root-cause investigation
+- Limited arithmetic patch generation
+- Patch verification by running tests in a temporary repository copy
+- JSON execution traces
 
+## Supported Failure Categories
 
-## Planned Capabilities
-
-- Github Actions integration
-- Root-cause investigation
-- Minimal patch generation
-- Isolated verification
-- Incident reports
+- Test failures
+- Dependency and import errors
+- Lint and build failures
+- Unknown failures
 
 ## Installation
 
-clone the repository and install dependencies:
-pip install -e .
+Requirements: Python 3.10 or later.
+
+Clone the repository and install dependencies:
+
+    git clone https://github.com/Peccab-cloud/repairflow.git
+    cd repairflow
+
+    python -m venv .venv
+    source .venv/bin/activate
+
+    pip install -e ".[dev]"
+
 ## Usage
-repairflow hello
-repairflow analyze fixtures/test_failure/sample.log
+
+Check that REPAIRFLOW is running:
+
+    repairflow hello
+
+Analyze a CI failure:
+
+    repairflow analyze fixtures/test_failure/sample.log
+
+Analyze with repository investigation:
+
+    repairflow analyze fixtures/test_failure/sample.log \
+      --repo fixtures/test_failure/repo
+
+Generate a repair proposal:
+
+    repairflow analyze fixtures/test_failure/sample.log \
+      --repo fixtures/test_failure/repo \
+      --propose-patch
+
+Generate and verify a repair proposal:
+
+    repairflow analyze fixtures/test_failure/sample.log \
+      --repo fixtures/test_failure/repo \
+      --propose-patch \
+      --verify-patch
+
+## Current Limitations
+
+- Patch generation supports a limited set of simple arithmetic errors.
+- It does not automatically repair arbitrary code.
+- Verification runs tests in a temporary repository copy; this is not a complete security sandbox.
+- GitHub Actions integration is not yet implemented.
+- Human review is required before accepting a proposed repair.
+
+## Testing
+
+Run the test suite:
+
+    pytest -v
+
 ## License
+
 MIT License
