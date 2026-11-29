@@ -1,0 +1,2 @@
+FAILED tests/test_math.py::test_subtract
+ModuleNotFoundError: No module named 'requests'

@@ -70,7 +70,8 @@ Generate and verify a repair proposal:
 - Patch generation supports a limited set of simple arithmetic errors.
 - It does not automatically repair arbitrary code.
 - Verification runs tests in a temporary repository copy; this is not a complete security sandbox.
-- GitHub Actions integration is not yet implemented.
+- The repository includes a GitHub Actions workflow that runs the test suite on pushes and pull requests.
+- Automatic integration with external CI providers is not implemented.
 - Human review is required before accepting a proposed repair.
 
 ## Testing
@@ -78,6 +79,28 @@ Generate and verify a repair proposal:
 Run the test suite:
 
     pytest -v
+
+## Demo
+
+Run the end-to-end demonstration:
+
+    ./scripts/demo.sh
+
+The demo intentionally runs a failing test, analyzes its failure, proposes a repair,
+and verifies the proposal in a temporary repository copy. The original source remains unchanged.
+
+## Trap Pack
+
+The `trap_pack/` directory contains eight sample CI failure logs covering common,
+ambiguous, misleading, and competing evidence scenarios.
+
+Run the Trap Pack tests:
+
+    pytest -q tests/test_trap_pack.py
+
+## Continuous Integration
+
+GitHub Actions runs the project's test suite on pushes and pull requests to `main`.
 
 ## License
 

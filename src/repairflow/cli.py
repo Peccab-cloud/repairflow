@@ -77,7 +77,7 @@ def find_patch_targets(diagnosis, repo_path):
 
 @click.group()
 def app():
-    """REPAIRFLOW: AI-powered CI failure triage and repair."""
+    """REPAIRFLOW: CI failure triage and repair."""
     pass
 
 
