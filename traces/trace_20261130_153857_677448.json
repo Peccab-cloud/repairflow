@@ -1,0 +1,41 @@
+{
+    "timestamp": "2026-11-30T15:38:57.677448+00:00",
+    "input_file": "demo/sample_failure.log",
+    "event": "failure_analysis",
+    "result": {
+        "diagnosis": {
+            "category": "test_failure",
+            "summary": "Detected a likely test failure.",
+            "evidence": [
+                "FAILED tests/test_calculator.py::test_subtract - AssertionError"
+            ],
+            "confidence": 1.0
+        },
+        "root_cause": {
+            "hypothesis": "Function subtract produces 14, but the test expects 6.",
+            "evidence": [
+                "FAILED tests/test_calculator.py::test_subtract - AssertionError",
+                "Found function subtract in src/calculator.py.",
+                "Test expects 6; safe static evaluation of the implementation produces 14."
+            ],
+            "confidence": 0.95,
+            "explanation": "REPAIRFLOW compared the test's literal inputs and expected value with a restricted static evaluation of the function's arithmetic return expression. The values do not match. No repository code was executed."
+        },
+        "patch_proposal": {
+            "file_path": "/root/projects/repairflow/demo/sample_repo/src/calculator.py",
+            "original_code": "a + b",
+            "proposed_code": "a - b",
+            "diff": "--- /root/projects/repairflow/demo/sample_repo/src/calculator.py\n+++ /root/projects/repairflow/demo/sample_repo/src/calculator.py.proposed\n@@ -1,2 +1,2 @@\n def subtract(a, b):\n-    return a + b\n+    return a - b\n",
+            "explanation": "The test expects 6, but the current implementation produces 14. Replacing + with - produces the expected result.",
+            "confidence": 0.9
+        },
+        "verification": {
+            "status": "passed",
+            "passed": true,
+            "returncode": 0,
+            "stdout": ".                                                                        [100%]\n1 passed in 0.02s\n",
+            "stderr": "",
+            "message": "Patch passed verification."
+        }
+    }
+}
